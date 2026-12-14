@@ -16,3 +16,17 @@ resource "aws_security_group" "web_sg" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 }
+
+resource "aws_security_group" "rdp_open" {
+  name        = "allow-rdp-world"
+  description = "Vulnerable RDP rule"
+
+  ingress {
+    from_port   = 3389
+    to_port     = 3389
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+}
+# trigger fresh audit
+# audit run
